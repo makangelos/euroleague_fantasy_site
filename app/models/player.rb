@@ -26,12 +26,29 @@ class Player < ApplicationRecord
     position == "HC"
   end
 
-  # The fantasy game's own injury flag and probability of playing.
-  def status
+  # BasketNews injury report status -> table status. Players not in the report are available.
+  INJURY_STATUSES = {
+    "out" => "unavailable", "doubtful" => "unavailable",
+    "uncertain" => "unsure",
+    "ready" => "available", "expected" => "available"
+  }.freeze
+
+  # From the BasketNews injury report once it has been imported; before that, the fantasy game's
+  # own injury flag and probability of playing.
+  def status(injury_report: true)
+    return INJURY_STATUSES.fetch(injury_status.to_s.downcase, injury_status.present? ? "unsure" : "available") if injury_report
+
     return "unavailable" if injured? || probability_of_playing&.zero?
     return "unsure" if probability_of_playing && probability_of_playing < 1
 
     "available"
+  end
+
+  # "Out · Round 11-14: oblique muscle tear ..." for the status tooltip.
+  def injury_summary
+    return nil if injury_status.blank?
+
+    [ [ injury_status, injury_round.presence ].compact.join(" · "), injury_note.presence ].compact.join(": ")
   end
 
   # Moves everything recorded for a duplicate row of the same person onto this player.
