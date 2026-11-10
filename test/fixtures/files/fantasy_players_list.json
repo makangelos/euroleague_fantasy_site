@@ -1,0 +1,359 @@
+{
+ "data": [
+  {
+   "id": 3766,
+   "first_name": "Sasha",
+   "last_name": "Vezenkov",
+   "quotation": 18.4,
+   "jersey": "14",
+   "face_path": null,
+   "avg_pts": 25.28,
+   "is_on_fire": true,
+   "popularity": 0.428,
+   "position": {
+    "id": 29,
+    "name": "Forward"
+   },
+   "team": {
+    "id": 149,
+    "name": "Olympiacos Piraeus",
+    "abbreviation": "OLY",
+    "position": "home"
+   },
+   "opponent": {
+    "id": 147,
+    "name": "Fenerbahce Tarfin Istanbul",
+    "abbreviation": "FBT"
+   },
+   "round": {
+    "id": 2539,
+    "number": 3
+   },
+   "is_injured": false,
+   "probability_of_playing": 1,
+   "fantasy_team": null,
+   "started_from_bench": false,
+   "label": "opponent"
+  },
+  {
+   "id": 3903,
+   "first_name": "Elijah",
+   "last_name": "Bryant",
+   "quotation": 17.4,
+   "jersey": "3",
+   "face_path": null,
+   "avg_pts": 25.8,
+   "is_on_fire": true,
+   "popularity": 0.143,
+   "position": {
+    "id": 28,
+    "name": "Guard"
+   },
+   "team": {
+    "id": 165,
+    "name": "Hapoel IBI Tel Aviv",
+    "abbreviation": "HTA",
+    "position": "home"
+   },
+   "opponent": {
+    "id": 154,
+    "name": "Virtus Bologna",
+    "abbreviation": "VIR"
+   },
+   "round": {
+    "id": 2537,
+    "number": 1
+   },
+   "is_injured": false,
+   "probability_of_playing": 1,
+   "fantasy_team": null,
+   "started_from_bench": false,
+   "label": "opponent"
+  },
+  {
+   "id": 11549,
+   "first_name": "Jonas",
+   "last_name": "Valanciunas",
+   "quotation": 15.9,
+   "jersey": "17",
+   "face_path": null,
+   "avg_pts": 19.07,
+   "is_on_fire": false,
+   "popularity": 0.143,
+   "position": {
+    "id": 30,
+    "name": "Center"
+   },
+   "team": {
+    "id": 155,
+    "name": "Zalgiris Kaunas",
+    "abbreviation": "ZAL",
+    "position": "home"
+   },
+   "opponent": {
+    "id": 139,
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviation": "ASV"
+   },
+   "round": {
+    "id": 2539,
+    "number": 3
+   },
+   "is_injured": false,
+   "probability_of_playing": 1,
+   "fantasy_team": null,
+   "started_from_bench": false,
+   "label": "opponent"
+  },
+  {
+   "id": 3768,
+   "first_name": "Mathias",
+   "last_name": "Lessort",
+   "quotation": 15.5,
+   "jersey": "26",
+   "face_path": null,
+   "avg_pts": 21.27,
+   "is_on_fire": true,
+   "popularity": 0.169,
+   "position": {
+    "id": 30,
+    "name": "Center"
+   },
+   "team": {
+    "id": 151,
+    "name": "Panathinaikos AKTOR Athens",
+    "abbreviation": "PAO",
+    "position": "home"
+   },
+   "opponent": {
+    "id": 143,
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviation": "KBA"
+   },
+   "round": {
+    "id": 2538,
+    "number": 2
+   },
+   "is_injured": false,
+   "probability_of_playing": 1,
+   "fantasy_team": null,
+   "started_from_bench": true,
+   "label": "opponent"
+  },
+  {
+   "id": 4252,
+   "first_name": "Jean",
+   "last_name": "Montero",
+   "quotation": 14.7,
+   "jersey": "8",
+   "face_path": null,
+   "avg_pts": 22.23,
+   "is_on_fire": true,
+   "popularity": 0.197,
+   "position": {
+    "id": 28,
+    "name": "Guard"
+   },
+   "team": {
+    "id": 149,
+    "name": "Olympiacos Piraeus",
+    "abbreviation": "OLY",
+    "position": "home"
+   },
+   "opponent": {
+    "id": 147,
+    "name": "Fenerbahce Tarfin Istanbul",
+    "abbreviation": "FBT"
+   },
+   "round": {
+    "id": 2539,
+    "number": 3
+   },
+   "is_injured": false,
+   "probability_of_playing": 1,
+   "fantasy_team": null,
+   "started_from_bench": true,
+   "label": "opponent"
+  },
+  {
+   "id": 7201,
+   "first_name": "Dwayne",
+   "last_name": "Bacon",
+   "quotation": 14.2,
+   "jersey": "3",
+   "face_path": null,
+   "avg_pts": 21.05,
+   "is_on_fire": true,
+   "popularity": 0.18,
+   "position": {
+    "id": 29,
+    "name": "Forward"
+   },
+   "team": {
+    "id": 311,
+    "name": "Dubai Basketball",
+    "abbreviation": "DUB",
+    "position": "away"
+   },
+   "opponent": {
+    "id": 141,
+    "name": "FC Bayern Munich",
+    "abbreviation": "BAY"
+   },
+   "round": {
+    "id": 2538,
+    "number": 2
+   },
+   "is_injured": false,
+   "probability_of_playing": 1,
+   "fantasy_team": null,
+   "started_from_bench": false,
+   "label": "opponent"
+  },
+  {
+   "id": 3850,
+   "first_name": "Theo",
+   "last_name": "Maledon",
+   "quotation": 12.3,
+   "jersey": "12",
+   "face_path": null,
+   "avg_pts": 22.52,
+   "is_on_fire": true,
+   "popularity": 0.395,
+   "position": {
+    "id": 28,
+    "name": "Guard"
+   },
+   "team": {
+    "id": 153,
+    "name": "Real Madrid",
+    "abbreviation": "RMB",
+    "position": "away"
+   },
+   "opponent": {
+    "id": 148,
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviation": "MTA"
+   },
+   "round": {
+    "id": 2538,
+    "number": 2
+   },
+   "is_injured": false,
+   "probability_of_playing": 1,
+   "fantasy_team": null,
+   "started_from_bench": false,
+   "label": "opponent"
+  },
+  {
+   "id": 7424,
+   "first_name": "Aliou",
+   "last_name": "Diarra",
+   "quotation": 9.3,
+   "jersey": "31",
+   "face_path": null,
+   "avg_pts": 20.18,
+   "is_on_fire": false,
+   "popularity": 0.356,
+   "position": {
+    "id": 30,
+    "name": "Center"
+   },
+   "team": {
+    "id": 154,
+    "name": "Virtus Bologna",
+    "abbreviation": "VIR",
+    "position": "away"
+   },
+   "opponent": {
+    "id": 165,
+    "name": "Hapoel IBI Tel Aviv",
+    "abbreviation": "HTA"
+   },
+   "round": {
+    "id": 2537,
+    "number": 1
+   },
+   "is_injured": false,
+   "probability_of_playing": 1,
+   "fantasy_team": null,
+   "started_from_bench": true,
+   "label": "opponent"
+  },
+  {
+   "id": 3868,
+   "first_name": "Zeljko",
+   "last_name": "Obradovic",
+   "quotation": 11.1,
+   "jersey": null,
+   "face_path": null,
+   "avg_pts": 17.5,
+   "is_on_fire": null,
+   "popularity": 0.145,
+   "position": {
+    "id": 31,
+    "name": "Head Coach"
+   },
+   "team": {
+    "id": 151,
+    "name": "Panathinaikos AKTOR Athens",
+    "abbreviation": "PAO",
+    "position": "home"
+   },
+   "opponent": {
+    "id": 143,
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviation": "KBA"
+   },
+   "round": {
+    "id": 2538,
+    "number": 2
+   },
+   "is_injured": false,
+   "probability_of_playing": 1,
+   "fantasy_team": null,
+   "started_from_bench": true,
+   "label": "opponent"
+  },
+  {
+   "id": 3885,
+   "first_name": "Georgios",
+   "last_name": "Bartzokas",
+   "quotation": 10.3,
+   "jersey": null,
+   "face_path": null,
+   "avg_pts": 11.67,
+   "is_on_fire": null,
+   "popularity": 0.035,
+   "position": {
+    "id": 31,
+    "name": "Head Coach"
+   },
+   "team": {
+    "id": 149,
+    "name": "Olympiacos Piraeus",
+    "abbreviation": "OLY",
+    "position": "home"
+   },
+   "opponent": {
+    "id": 147,
+    "name": "Fenerbahce Tarfin Istanbul",
+    "abbreviation": "FBT"
+   },
+   "round": {
+    "id": 2539,
+    "number": 3
+   },
+   "is_injured": false,
+   "probability_of_playing": 1,
+   "fantasy_team": null,
+   "started_from_bench": true,
+   "label": "opponent"
+  }
+ ],
+ "meta": {
+  "current_page": 1,
+  "last_page": 1,
+  "total": 10
+ }
+}

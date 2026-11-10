@@ -1,0 +1,288 @@
+{
+ "data": [
+  {
+   "identifier": "E2026_62",
+   "gameCode": 62,
+   "round": 7,
+   "phaseType": {
+    "code": "RS",
+    "alias": "REGULAR SEASON",
+    "name": "Regular Season",
+    "isGroupPhase": true
+   },
+   "played": false,
+   "utcDate": "2026-10-22T18:05:00Z",
+   "localDate": "2026-10-22T20:05:00",
+   "date": "2026-10-22T20:05:00",
+   "local": {
+    "club": {
+     "code": "TEL",
+     "name": "Maccabi Rapyd Tel Aviv",
+     "abbreviatedName": "Maccabi",
+     "editorialName": "Maccabi",
+     "tvCode": "MTA",
+     "isVirtual": false,
+     "images": {
+      "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+     }
+    },
+    "score": 0,
+    "standingsScore": 0,
+    "partials": {
+     "partials1": 0,
+     "partials2": 0,
+     "partials3": 0,
+     "partials4": 0,
+     "extraPeriods": {}
+    }
+   },
+   "road": {
+    "club": {
+     "code": "MAD",
+     "name": "Real Madrid",
+     "abbreviatedName": "Real Madrid",
+     "editorialName": "Real",
+     "tvCode": "RMB",
+     "isVirtual": false,
+     "images": {
+      "crest": "https://media-cdn.incrowdsports.com/371b0d9b-9250-4c09-bda7-0686cf024657.png"
+     }
+    },
+    "score": 0,
+    "standingsScore": 0,
+    "partials": {
+     "partials1": 0,
+     "partials2": 0,
+     "partials3": 0,
+     "partials4": 0,
+     "extraPeriods": {}
+    }
+   },
+   "isNeutralVenue": false,
+   "venue": {
+    "name": "ALEKSANDAR NIKOLIC HALL",
+    "code": "AUF4",
+    "capacity": 8000,
+    "address": "Carlija Caplina 39, Belgrade 11000, Serbia",
+    "images": {
+     "medium": null
+    },
+    "active": true,
+    "notes": ""
+   }
+  },
+  {
+   "identifier": "E2026_61",
+   "gameCode": 61,
+   "round": 7,
+   "phaseType": {
+    "code": "RS",
+    "alias": "REGULAR SEASON",
+    "name": "Regular Season",
+    "isGroupPhase": true
+   },
+   "played": false,
+   "utcDate": "2026-10-21T16:00:00Z",
+   "localDate": "2026-10-21T19:00:00",
+   "date": "2026-10-21T18:00:00",
+   "local": {
+    "club": {
+     "code": "HTA",
+     "name": "Hapoel IBI Tel Aviv",
+     "abbreviatedName": "Hapoel TLV",
+     "editorialName": "Hapoel",
+     "tvCode": "HTA",
+     "isVirtual": false,
+     "images": {
+      "crest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png"
+     }
+    },
+    "score": 0,
+    "standingsScore": 0,
+    "partials": {
+     "partials1": 0,
+     "partials2": 0,
+     "partials3": 0,
+     "partials4": 0,
+     "extraPeriods": {}
+    }
+   },
+   "road": {
+    "club": {
+     "code": "VIR",
+     "name": "Virtus Bologna",
+     "abbreviatedName": "Virtus Bologna",
+     "editorialName": "Virtus",
+     "tvCode": "VIR",
+     "isVirtual": false,
+     "images": {
+      "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png"
+     }
+    },
+    "score": 0,
+    "standingsScore": 0,
+    "partials": {
+     "partials1": 0,
+     "partials2": 0,
+     "partials3": 0,
+     "partials4": 0,
+     "extraPeriods": {}
+    }
+   },
+   "isNeutralVenue": false,
+   "venue": {
+    "name": "ARENA 8888 SOFIA",
+    "code": "AVK1",
+    "capacity": 12373,
+    "address": "",
+    "images": {
+     "medium": null
+    },
+    "active": true,
+    "notes": ""
+   }
+  },
+  {
+   "identifier": "E2026_1",
+   "gameCode": 1,
+   "round": 1,
+   "phaseType": {
+    "code": "RS",
+    "alias": "REGULAR SEASON",
+    "name": "Regular Season",
+    "isGroupPhase": true
+   },
+   "played": true,
+   "utcDate": "2026-09-24T18:00:00Z",
+   "localDate": "2026-09-24T20:00:00",
+   "date": "2026-09-24T20:00:00",
+   "local": {
+    "club": {
+     "code": "RED",
+     "name": "Crvena Zvezda Meridianbet Belgrade",
+     "abbreviatedName": "Crvena Zvezda",
+     "editorialName": "Crvena",
+     "tvCode": "CZV",
+     "isVirtual": false,
+     "images": {
+      "crest": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png"
+     }
+    },
+    "score": 77,
+    "standingsScore": 77,
+    "partials": {
+     "partials1": 21,
+     "partials2": 24,
+     "partials3": 12,
+     "partials4": 20,
+     "extraPeriods": {}
+    }
+   },
+   "road": {
+    "club": {
+     "code": "ZAL",
+     "name": "Zalgiris Kaunas",
+     "abbreviatedName": "Zalgiris",
+     "editorialName": "Zalgiris",
+     "tvCode": "ZAL",
+     "isVirtual": false,
+     "images": {
+      "crest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png"
+     }
+    },
+    "score": 83,
+    "standingsScore": 83,
+    "partials": {
+     "partials1": 28,
+     "partials2": 15,
+     "partials3": 16,
+     "partials4": 24,
+     "extraPeriods": {}
+    }
+   },
+   "isNeutralVenue": false,
+   "venue": {
+    "name": "BELGRADE ARENA",
+    "code": "ATM8",
+    "capacity": 21000,
+    "address": "Bulevar Arsenija Carnojevica 58, 11070 Belgrade - Serbia",
+    "images": {
+     "medium": null
+    },
+    "active": true,
+    "notes": ""
+   }
+  },
+  {
+   "identifier": "E2026_2",
+   "gameCode": 2,
+   "round": 1,
+   "phaseType": {
+    "code": "RS",
+    "alias": "REGULAR SEASON",
+    "name": "Regular Season",
+    "isGroupPhase": true
+   },
+   "played": true,
+   "utcDate": "2026-09-24T16:00:00Z",
+   "localDate": "2026-09-24T20:00:00",
+   "date": "2026-09-24T18:00:00",
+   "local": {
+    "club": {
+     "code": "DUB",
+     "name": "Dubai Basketball",
+     "abbreviatedName": "Dubai",
+     "editorialName": "Dubai",
+     "tvCode": "DUB",
+     "isVirtual": false,
+     "images": {
+      "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
+     }
+    },
+    "score": 78,
+    "standingsScore": 78,
+    "partials": {
+     "partials1": 20,
+     "partials2": 18,
+     "partials3": 25,
+     "partials4": 15,
+     "extraPeriods": {}
+    }
+   },
+   "road": {
+    "club": {
+     "code": "MAD",
+     "name": "Real Madrid",
+     "abbreviatedName": "Real Madrid",
+     "editorialName": "Real",
+     "tvCode": "RMB",
+     "isVirtual": false,
+     "images": {
+      "crest": "https://media-cdn.incrowdsports.com/371b0d9b-9250-4c09-bda7-0686cf024657.png"
+     }
+    },
+    "score": 77,
+    "standingsScore": 77,
+    "partials": {
+     "partials1": 16,
+     "partials2": 28,
+     "partials3": 18,
+     "partials4": 15,
+     "extraPeriods": {}
+    }
+   },
+   "isNeutralVenue": false,
+   "venue": {
+    "name": "COCA-COLA ARENA",
+    "code": "ACA4",
+    "capacity": 13221,
+    "address": "Al Wasl - \u0633\u0679\u06cc \u0648\u0627\u06a9 - Dubai - United Arab Emirates",
+    "images": {
+     "medium": null
+    },
+    "active": true,
+    "notes": ""
+   }
+  }
+ ]
+}

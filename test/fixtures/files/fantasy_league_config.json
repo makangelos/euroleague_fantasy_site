@@ -1,0 +1,237 @@
+{
+ "data": {
+  "current_competition_id": 49,
+  "current_players_list_id": 49,
+  "current_matchday": {
+   "id": 1534,
+   "number": 7,
+   "num_rounds": 3
+  },
+  "previous_matchday": {
+   "id": 1533,
+   "number": 6
+  },
+  "teams": [
+   {
+    "id": 146,
+    "name": "Anadolu Efes Istanbul",
+    "abbreviation": "EFS",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/EFS.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/EFS.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/EFS.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#FFFFFF",
+    "number_border_color": null
+   },
+   {
+    "id": 145,
+    "name": "Armani Olimpia Milan",
+    "abbreviation": "MIL",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/MIL.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/MIL.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/MIL.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#F0F0F0",
+    "number_border_color": null
+   },
+   {
+    "id": 158,
+    "name": "Besiktas Istanbul",
+    "abbreviation": "BJK",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/BJK.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/BJK.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/BJK.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#040503",
+    "number_border_color": null
+   },
+   {
+    "id": 144,
+    "name": "Crvena Zvezda Meridianbet Belgrade",
+    "abbreviation": "CZV",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/CZV.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/CZV.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/CZV.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#997838",
+    "number_border_color": "#E7E7E7"
+   },
+   {
+    "id": 311,
+    "name": "Dubai Basketball",
+    "abbreviation": "DUB",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/DUB.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/DUB.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/DUB.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#231F30",
+    "number_border_color": null
+   },
+   {
+    "id": 140,
+    "name": "FC Barcelona",
+    "abbreviation": "BAR",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/BAR.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/BAR.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/BAR.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#F4AA00",
+    "number_border_color": null
+   },
+   {
+    "id": 141,
+    "name": "FC Bayern Munich",
+    "abbreviation": "BAY",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/BAY.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/BAY.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/BAY.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#FFFFFF",
+    "number_border_color": null
+   },
+   {
+    "id": 147,
+    "name": "Fenerbahce Tarfin Istanbul",
+    "abbreviation": "FBT",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/FBT.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/FBT.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/FBT.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#08243A",
+    "number_border_color": "#FEED4F"
+   },
+   {
+    "id": 165,
+    "name": "Hapoel IBI Tel Aviv",
+    "abbreviation": "HTA",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/HTA.png?v=6",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/HTA.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/HTA.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#FFFFFF",
+    "number_border_color": null
+   },
+   {
+    "id": 143,
+    "name": "Kosner Baskonia Vitoria-Gasteiz",
+    "abbreviation": "KBA",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/KBA.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/KBA.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/KBA.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#FFFFFF",
+    "number_border_color": null
+   },
+   {
+    "id": 139,
+    "name": "LDLC ASVEL Villeurbanne",
+    "abbreviation": "ASV",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/ASV.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/ASV.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/ASV.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#FFFFFF",
+    "number_border_color": null
+   },
+   {
+    "id": 148,
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviation": "MTA",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/MTA.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/MTA.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/MTA.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#313799",
+    "number_border_color": null
+   },
+   {
+    "id": 149,
+    "name": "Olympiacos Piraeus",
+    "abbreviation": "OLY",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/OLY.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/OLY.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/OLY.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#FFFFFF",
+    "number_border_color": "#B61029"
+   },
+   {
+    "id": 151,
+    "name": "Panathinaikos AKTOR Athens",
+    "abbreviation": "PAO",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/PAO.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/PAO.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/PAO.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#F4EFDA",
+    "number_border_color": null
+   },
+   {
+    "id": 150,
+    "name": "Paris Basketball",
+    "abbreviation": "PBB",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/PBB.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/PBB.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/PBB.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#FFFFFF",
+    "number_border_color": null
+   },
+   {
+    "id": 152,
+    "name": "Partizan Mozzart Bet Belgrade",
+    "abbreviation": "PAR",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/PAR.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/PAR.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/PAR.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#FFFFFF",
+    "number_border_color": null
+   },
+   {
+    "id": 153,
+    "name": "Real Madrid",
+    "abbreviation": "RMB",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/RMB.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/RMB.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/RMB.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#213B36",
+    "number_border_color": null
+   },
+   {
+    "id": 174,
+    "name": "Valencia Basket",
+    "abbreviation": "VBC",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/VBC.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/VBC.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/VBC.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#14181B",
+    "number_border_color": null
+   },
+   {
+    "id": 154,
+    "name": "Virtus Bologna",
+    "abbreviation": "VIR",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/VIR.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/VIR.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/VIR.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#FFFFFF",
+    "number_border_color": null
+   },
+   {
+    "id": 155,
+    "name": "Zalgiris Kaunas",
+    "abbreviation": "ZAL",
+    "player_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/players/euroleague/ZAL.png?v=5",
+    "coach_jersey_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/jerseys/coaches/euroleague/ZAL.png",
+    "logo_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/images/logos/teams/euroleague/ZAL.png",
+    "font_url": "https://fantaking-assets.dunkest.com/euroleague-fantasy-challenge/fonts/numbers/jersey_m54.ttf",
+    "number_color": "#FFFFFF",
+    "number_border_color": null
+   }
+  ]
+ }
+}
