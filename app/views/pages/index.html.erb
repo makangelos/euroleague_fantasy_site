@@ -1,0 +1,74 @@
+<div data-controller="player-table"
+     data-player-table-players-url-value="<%= api_players_path %>"
+     data-player-table-sync-url-value="<%= api_sync_path %>">
+  <header class="bg-slate-900 text-white">
+    <div class="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+      <h1 class="font-semibold tracking-tight">🏀 EuroLeague Fantasy · Player picker</h1>
+      <span class="text-xs text-slate-400" data-player-table-target="meta">Loading…</span>
+      <button type="button" class="ml-auto rounded-md bg-white/10 px-3 py-1 text-sm hover:bg-white/20"
+              data-action="player-table#sync" data-player-table-target="syncButton">Refresh data</button>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-[1400px] px-4 py-4">
+    <form class="mb-3 flex flex-wrap items-end gap-2 text-sm" data-player-table-target="filterForm" data-action="input->player-table#filter change->player-table#filter submit->player-table#prevent">
+      <input type="search" name="q" placeholder="Search player" class="w-48 rounded border border-slate-300 bg-white px-2 py-1">
+      <select name="position" class="rounded border border-slate-300 bg-white px-2 py-1">
+        <option value="">All positions</option>
+        <option value="G">Guards</option><option value="F">Forwards</option><option value="C">Centers</option><option value="HC">Coaches</option>
+      </select>
+      <select name="team" class="rounded border border-slate-300 bg-white px-2 py-1" data-player-table-target="teamFilter">
+        <option value="">All teams</option>
+      </select>
+      <select name="status" class="rounded border border-slate-300 bg-white px-2 py-1">
+        <option value="">Any status</option>
+        <option value="available">Available</option><option value="unsure">Unsure</option><option value="unavailable">Unavailable</option>
+      </select>
+      <input type="number" name="max_credits" step="0.1" min="0" placeholder="Max credits" class="w-28 rounded border border-slate-300 bg-white px-2 py-1">
+      <div class="flex items-center gap-1" role="group" aria-label="Game days">
+        <span class="text-slate-500">Gameday:</span>
+        <span class="flex gap-1" data-player-table-target="gamedayFilter"></span>
+      </div>
+      <label class="flex items-center gap-1 text-slate-600"><input type="checkbox" name="hide_unavailable" value="1"> Hide unavailable players</label>
+      <label class="flex items-center gap-1 text-slate-600"><input type="checkbox" name="played" value="1"> Played this season</label>
+      <span class="ml-auto flex items-center gap-3 text-xs text-slate-500">
+        <span class="relative" data-controller="popover">
+          <button type="button" class="flex items-center gap-1 rounded-full border border-slate-300 bg-white px-2 py-0.5 font-medium text-slate-700 hover:border-slate-500"
+                  aria-haspopup="dialog" aria-expanded="false" data-popover-target="button" data-action="click->popover#toggle mouseenter->popover#hoverOpen mouseleave->popover#hoverClose">
+            <svg class="h-4 w-4 text-sky-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.25v3.25a.75.75 0 0 0 1.5 0V9.75A.75.75 0 0 0 10 9H9Z" clip-rule="evenodd"/>
+            </svg>
+            Terms
+          </button>
+          <div class="absolute right-0 top-full z-20 mt-2 hidden w-[28rem] max-w-[90vw] rounded-lg border border-slate-200 bg-white p-4 text-left text-xs leading-relaxed text-slate-700 shadow-xl"
+               role="dialog" aria-label="Terms" data-popover-target="panel">
+            <dl class="space-y-1.5">
+              <div><dt class="inline font-bold text-slate-900">Credits:</dt> <dd class="inline font-normal">Current fantasy price.</dd></div>
+              <div><dt class="inline font-bold text-slate-900">Status:</dt> <dd class="inline font-normal">from the <a href="https://basketnews.com/news-212393-euroleague-injury-report-updated.html" target="_blank" rel="noopener" class="underline">BasketNews injury report</a>: Out / Doubtful = <span class="rounded bg-rose-100 px-1 text-rose-800">unavailable</span>, Uncertain = <span class="rounded bg-amber-100 px-1 text-amber-800">unsure</span>, everyone else <span class="rounded bg-emerald-100 px-1 text-emerald-800">available</span>. Hover a badge marked ⓘ for the round and reason.</dd></div>
+              <div><dt class="inline font-bold text-slate-900">PpC:</dt> <dd class="inline font-normal">Points per credit: FPA ÷ credits.</dd></div>
+              <div><dt class="inline font-bold text-slate-900">FPA:</dt> <dd class="inline font-normal">Fantasy points average this season: PIR, plus 10% of it (in absolute value) when the team wins. Coaches score by win/loss margin.</dd></div>
+              <div><dt class="inline font-bold text-slate-900">L5 / L3 FPA:</dt> <dd class="inline font-normal">FPA over the player's last 5 / 3 games.</dd></div>
+              <div><dt class="inline font-bold text-slate-900">Next opp.:</dt> <dd class="inline font-normal">Next opponent: <span class="rounded bg-emerald-100 px-1 font-medium text-emerald-800">vs</span> home game, <span class="rounded bg-indigo-100 px-1 font-medium text-indigo-800">@</span> away game.</dd></div>
+              <div><dt class="inline font-bold text-slate-900">Gameday:</dt> <dd class="inline font-normal">Day of the upcoming round the next game is on (D1 = first day).</dd></div>
+              <div><dt class="inline font-bold text-slate-900">OE:</dt> <dd class="inline font-normal">Opponent effect: PIR the next opponent concedes per game vs the EuroLeague average (<span data-player-table-target="league">–</span> PIR per game). <span class="font-medium text-emerald-600">Green</span> = concedes more, <span class="font-medium text-rose-600">red</span> = less.</dd></div>
+              <div><dt class="inline font-bold text-slate-900">L5 / L3 OE:</dt> <dd class="inline font-normal">OE using only the opponent's last 5 / 3 games.</dd></div>
+              <div><dt class="inline font-bold text-slate-900">OPE:</dt> <dd class="inline font-normal">Opponent positional effect: like OE, but only PIR by players of the same position (G/F/C) against the opponent, vs the league average for that position. Empty for coaches.</dd></div>
+            </dl>
+          </div>
+        </span>
+        <span><span class="inline-block rounded bg-emerald-100 px-1.5 font-medium text-emerald-800">vs</span> home</span>
+        <span><span class="inline-block rounded bg-indigo-100 px-1.5 font-medium text-indigo-800">@</span> away</span>
+        <span data-player-table-target="count"></span>
+      </span>
+    </form>
+
+    <div class="overflow-x-auto rounded-xl bg-white shadow-sm">
+      <table class="w-full text-sm">
+        <thead class="sticky top-0 bg-slate-50 text-xs font-semibold text-slate-500" data-player-table-target="head"></thead>
+        <tbody class="divide-y divide-slate-100" data-player-table-target="body">
+          <tr><td class="px-3 py-6 text-center text-slate-400">Loading players…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>

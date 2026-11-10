@@ -1,5 +1,6 @@
 module Sync
   # Full refresh: schedule -> game stats -> fantasy players -> BasketNews injury report.
+  # Clears the cached player table.
   class All
     def call
       SyncRun.track("schedule") { Sync::Schedule.new.call }
@@ -16,6 +17,7 @@ module Sync
       rescue Basketnews::InjuryReport::Error, Net::OpenTimeout, Net::ReadTimeout, SocketError => e
         Rails.logger.warn("[sync] injury report failed: #{e.message}")
       end
+      Rails.cache.delete(PlayerTable::CACHE_KEY)
     end
   end
 end
