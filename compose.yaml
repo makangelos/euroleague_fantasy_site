@@ -1,0 +1,19 @@
+# Local Postgres for the site (development and test): `docker compose up -d`
+services:
+  postgres:
+    image: postgres:14.4
+    environment:
+      POSTGRES_USER: euroleague_fantasy
+      POSTGRES_PASSWORD: euroleague_fantasy
+    ports:
+      - "127.0.0.1:55434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U euroleague_fantasy"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  postgres_data:
