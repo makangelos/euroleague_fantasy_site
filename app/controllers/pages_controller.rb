@@ -1,4 +1,4 @@
 # Serves the single-page app shell; data comes from /api/players.
 class PagesController < ApplicationController
-  def index; end
+  allow_unauthenticated_access
 end

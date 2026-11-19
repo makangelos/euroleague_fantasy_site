@@ -5,8 +5,16 @@
     <div class="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
       <h1 class="font-semibold tracking-tight">🏀 EuroLeague Fantasy · Player picker</h1>
       <span class="text-xs text-slate-400" data-player-table-target="meta">Loading…</span>
-      <button type="button" class="ml-auto rounded-md bg-white/10 px-3 py-1 text-sm hover:bg-white/20"
-              data-action="player-table#sync" data-player-table-target="syncButton">Refresh data</button>
+      <div class="ml-auto flex items-center gap-2 text-sm">
+        <% if authenticated? %>
+          <button type="button" class="rounded-md bg-white/10 px-3 py-1 hover:bg-white/20"
+                  data-action="player-table#sync" data-player-table-target="syncButton">Refresh data</button>
+          <%= button_to "Sign out", session_path, method: :delete, form_class: "contents",
+                class: "cursor-pointer rounded-md px-3 py-1 text-slate-300 hover:bg-white/10 hover:text-white" %>
+        <% else %>
+          <%= link_to "Sign in", new_session_path, class: "rounded-md bg-white/10 px-3 py-1 hover:bg-white/20" %>
+        <% end %>
+      </div>
     </div>
   </header>
 

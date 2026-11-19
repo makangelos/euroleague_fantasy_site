@@ -56,13 +56,17 @@ export default class extends Controller {
     const last = status.last_success_at ? new Date(status.last_success_at).toLocaleString() : "never"
     const injuries = this.injuriesPublishedAt ? ` · Injury report: ${new Date(this.injuriesPublishedAt).toLocaleString()}` : ""
     this.metaTarget.textContent = status.running ? "Updating data…" : `Data updated: ${last}${injuries}`
-    this.syncButtonTarget.disabled = status.running
+    if (this.hasSyncButtonTarget) this.syncButtonTarget.disabled = status.running
     return status
   }
 
   async sync() {
     const token = document.querySelector("meta[name='csrf-token']")?.content
-    await fetch(this.syncUrlValue, { method: "POST", headers: { "X-CSRF-Token": token } })
+    const response = await fetch(this.syncUrlValue, { method: "POST", headers: { "X-CSRF-Token": token } })
+    if (!response.ok) {
+      this.metaTarget.textContent = response.status === 401 ? "Sign in to refresh the data" : "Could not start the refresh"
+      return
+    }
     this.metaTarget.textContent = "Updating data…"
     this.syncButtonTarget.disabled = true
     const poll = async () => {

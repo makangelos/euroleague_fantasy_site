@@ -1,6 +1,8 @@
 require "test_helper"
 
 class ApiTest < ActionDispatch::IntegrationTest
+  include ActiveJob::TestHelper
+
   test "page shell and players JSON" do
     team = Team.create!(code: "AAA", tv_code: "AAA", name: "Team A")
     Player.create!(name: "Someone", team: team, position: "G", credits: 5)
@@ -16,11 +18,29 @@ class ApiTest < ActionDispatch::IntegrationTest
     assert_equal expected.sort, (row.keys & expected).sort
   end
 
-  test "sync can be started and polled" do
-    post api_sync_path
-    assert_response :accepted
+  test "only the admin can start a sync; anyone can poll its status" do
+    assert_no_enqueued_jobs(only: SyncJob) { post api_sync_path }
+    assert_response :unauthorized
     get api_sync_path
     assert_response :success
     assert_includes response.parsed_body.keys, "running"
+    refute_includes response.parsed_body.keys, "runs"
+
+    sign_in_as users(:admin)
+    assert_enqueued_with(job: SyncJob) { post api_sync_path }
+    assert_response :accepted
+    get api_sync_path
+    assert_includes response.parsed_body.keys, "runs"
+  end
+
+  test "the Refresh button is only shown to the admin" do
+    get root_path
+    assert_select "a", text: "Sign in"
+    assert_select "button", text: "Refresh data", count: 0
+
+    sign_in_as users(:admin)
+    get root_path
+    assert_select "button", text: "Refresh data"
+    assert_select "button", text: "Sign out"
   end
 end
