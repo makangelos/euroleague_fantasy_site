@@ -11,19 +11,27 @@ module Sync
     def call
       config = @client.league_config
       list = @client.players(config.fetch("current_players_list_id"), config.dig("current_matchday", "id"))
+      skipped = []
       Player.transaction do
         Player.where.not(fantasy_player_id: nil).update_all(active: false) # gone from the list = no longer listed
-        list.each { |data| upsert(data) }
+        list.each { |data| upsert(data) || skipped << data }
       end
       linked = link_duplicates
-      "#{list.size} fantasy players, #{linked} linked by name"
+      message = "#{list.size} fantasy players, #{linked} linked by name"
+      skipped.any? ? "#{message}, #{skipped.size} skipped (unknown position: #{skipped_positions(skipped)})" : message
     end
 
     private
 
+    # Returns nil (and skips the player) for a position the site doesn't know.
     def upsert(data)
+      position = POSITIONS[data.dig("position", "name")]
+      unless position
+        Rails.logger.warn("[sync] fantasy player #{data['id']} has unknown position #{data.dig('position', 'name').inspect}")
+        return nil
+      end
+
       team = Team.find_by(tv_code: data.dig("team", "abbreviation"))
-      position = POSITIONS.fetch(data.dig("position", "name"))
       name = "#{data['first_name']} #{data['last_name']}".squish
       player = Player.find_by(fantasy_player_id: data["id"]) || match(name, team, position) || Player.new(name: name)
       player.update!(
@@ -31,6 +39,10 @@ module Sync
         team: team || player.team, position: position, credits: data["quotation"],
         injured: data["is_injured"] == true, probability_of_playing: data["probability_of_playing"], active: true
       )
+    end
+
+    def skipped_positions(skipped)
+      skipped.map { |data| data.dig("position", "name").inspect }.uniq.join(", ")
     end
 
     def match(name, team, position)

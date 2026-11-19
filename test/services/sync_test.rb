@@ -49,4 +49,33 @@ class SyncTest < ActiveSupport::TestCase
     assert_equal [ 3766, "F", 18.4, "available" ], [ vezenkov.fantasy_player_id, vezenkov.position, vezenkov.credits.to_f, vezenkov.status ]
     assert Player.listed.coaches.exists?
   end
+
+  test "a fantasy player with an unknown position is skipped, not fatal" do
+    stub_request(:get, "#{FANTASY}/leagues/10/config").to_return(body: fixture_json("fantasy_league_config.json"))
+    list = JSON.parse(fixture_json("fantasy_players_list.json"))
+    list["data"].first["position"] = { "name" => "Sixth Man" }
+    stub_request(:get, %r{#{FANTASY}/players-lists/49/matchdays/1534/players}).to_return(body: list.to_json)
+
+    message = Sync::FantasyPlayers.new(client: Fantasy::Client.new(token: "test", pause: 0)).call
+
+    assert_match(/1 skipped \(unknown position: "Sixth Man"\)/, message)
+    assert_equal list["data"].size - 1, Player.where.not(fantasy_player_id: nil).count
+  end
+
+  test "a failing step is recorded and the remaining steps still run" do
+    steps = []
+    fake = ->(name, result) { Class.new { define_method(:call) { steps << name; result.is_a?(Exception) ? raise(result) : result } } }
+    token = ENV.delete("FANTASY_API_TOKEN") # skip the fantasy step
+    stub_const(Sync, :Schedule, fake.call("schedule", "ok")) do
+      stub_const(Sync, :GameStats, fake.call("game_stats", KeyError.new("boom"))) do
+        stub_const(Sync, :Injuries, fake.call("injuries", "ok")) { Sync::All.new.call }
+      end
+    end
+    ENV["FANTASY_API_TOKEN"] = token if token
+
+    assert_equal %w[schedule game_stats injuries], steps
+    assert_equal({ "schedule" => "succeeded", "game_stats" => "failed", "injuries" => "succeeded" },
+                 SyncRun.pluck(:kind, :status).to_h)
+    assert_equal "KeyError: boom", SyncRun.find_by!(kind: "game_stats").message
+  end
 end
