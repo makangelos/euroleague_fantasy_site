@@ -5,5 +5,6 @@ admin = User.find_or_initialize_by(username: "admin")
 password = ENV["ADMIN_PASSWORD"].presence
 abort "Set ADMIN_PASSWORD to create the admin account." if admin.new_record? && password.nil?
 admin.password = password if password
+admin.admin = true
 admin.save!
 puts "Admin account ready (username: admin)."

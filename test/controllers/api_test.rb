@@ -26,6 +26,10 @@ class ApiTest < ActionDispatch::IntegrationTest
     assert_includes response.parsed_body.keys, "running"
     refute_includes response.parsed_body.keys, "runs"
 
+    sign_in_as users(:viewer)
+    assert_no_enqueued_jobs(only: SyncJob) { post api_sync_path }
+    assert_response :unauthorized
+
     sign_in_as users(:admin)
     assert_enqueued_with(job: SyncJob) { post api_sync_path }
     assert_response :accepted

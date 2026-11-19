@@ -1,3 +1,8 @@
 admin:
   username: admin
+  admin: true
+  password_digest: <%= BCrypt::Password.create("password") %>
+
+viewer:
+  username: viewer
   password_digest: <%= BCrypt::Password.create("password") %>
