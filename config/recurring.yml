@@ -1,13 +1,10 @@
-# Data syncs (Solid Queue): nightly, plus late evening on game nights.
+# Automatic data syncs (Solid Queue): AutoSyncJob checks every 30 minutes whether Sync::Timetable
+# says a refresh is due (twice a day, more often around game days).
 shared: &shared
-  nightly_sync:
-    class: SyncJob
+  auto_sync:
+    class: AutoSyncJob
     queue: default
-    schedule: every day at 4am Europe/Madrid
-  game_night_sync:
-    class: SyncJob
-    queue: default
-    schedule: "45 23 * * 2-5 Europe/Madrid"
+    schedule: "0,30 * * * * Europe/Athens"
 
 development:
   <<: *shared
