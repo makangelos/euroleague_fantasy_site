@@ -22,7 +22,7 @@ class PlayerTableTest < ActiveSupport::TestCase
 
   def play(i, home, away, home_score:, away_score:)
     Game.create!(season_code: "E2026", game_code: i + 1, round: i + 1, home_team: home, away_team: away,
-                 starts_at: (30 - i).days.ago, played: true, home_score: home_score, away_score: away_score)
+                 starts_at: (30 - i).days.ago, played: true, stats_imported: true, home_score: home_score, away_score: away_score)
   end
 
   def stat(player, game, team, opponent, pir:)
@@ -43,6 +43,30 @@ class PlayerTableTest < ActiveSupport::TestCase
     assert_equal 55.0, r[:l3_fpa]   # 44, 55, 66
     assert_equal 6, r[:games]
     assert_equal 3.85, r[:ppc] # 38.5 FPA / 10 credits
+  end
+
+  test "L5 and L3 FPA use the team's last 5 / 3 games and skip the ones the player sat out" do
+    # A plays two newer games (and one whose stats aren't imported yet) without the scorer.
+    [ 2, 1 ].each do |days|
+      game = Game.create!(season_code: "E2026", game_code: 200 + days, round: 20 + days, home_team: @a, away_team: @c,
+                          starts_at: days.days.ago, played: true, stats_imported: true, home_score: 80, away_score: 70)
+      stat(@third, game, @c, @a, pir: 1)
+    end
+    Game.create!(season_code: "E2026", game_code: 210, round: 30, home_team: @c, away_team: @a, starts_at: 1.hour.ago, played: true)
+
+    r = row(@scorer)
+    assert_equal 66.0, r[:l3_fpa]   # team's last 3: sat out, sat out, 66
+    assert_equal 55.0, r[:l5_fpa]   # team's last 5: 2 sat out, then 66, 55, 44
+    assert_equal 38.5, r[:fpa], "the season average still covers every game he played"
+    assert_equal 2, r[:dnp]
+  end
+
+  test "DNP is 0 when the player played his team's latest game, and counts every game if he never played" do
+    assert_equal 0, row(@scorer)[:dnp]
+    newcomer = Player.create!(name: "Newcomer", team: @a, position: "C", credits: 4, fantasy_player_id: 5)
+    r = row(newcomer)
+    assert_equal 6, r[:dnp]
+    assert_nil r[:l3_fpa]
   end
 
   test "next opponent and home/away come from the team's next unplayed game" do
@@ -79,6 +103,14 @@ class PlayerTableTest < ActiveSupport::TestCase
     # Forwards (the rival) scored 5 per game against A, the only forward PIR in the league: 30 / 14.
     # A conceded 30 / 6 = 5 → (5 / (30 / 14) − 1) × 100.
     assert_equal ((5 / (30.0 / 14) - 1) * 100).round(1), row(@rival)[:ope]
+  end
+
+  test "L5 and L3 OPE use only the opponent's last 5 / 3 games" do
+    # Guard PIR B conceded, newest first: 0, 0 (vs C), then 60, 50, 40 (vs A). League guard average: 15.
+    r = row(@scorer)
+    assert_equal 100.0, r[:l5_ope]  # (0 + 0 + 60 + 50 + 40) / 5 = 30
+    assert_equal 33.3, r[:l3_ope]   # (0 + 0 + 60) / 3 = 20
+    assert_nil row(Player.create!(name: "Coach A", team: @a, position: "HC", credits: 7, fantasy_player_id: 6))[:l5_ope]
   end
 
   test "gameday is the position of the next game's date within its round" do

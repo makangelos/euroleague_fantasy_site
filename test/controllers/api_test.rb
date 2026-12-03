@@ -14,7 +14,7 @@ class ApiTest < ActionDispatch::IntegrationTest
     get api_players_path
     assert_response :success
     row = response.parsed_body["rows"].sole
-    expected = %w[name position team credits status ppc fpa l5_fpa l3_fpa next_opponent oe l5_oe l3_oe]
+    expected = %w[name position team credits status ppc fpa l5_fpa l3_fpa dnp next_opponent oe l5_oe l3_oe ope l5_ope l3_ope]
     assert_equal expected.sort, (row.keys & expected).sort
   end
 

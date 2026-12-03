@@ -9,14 +9,17 @@ const COLUMNS = [
   { key: "status", label: "Status", type: "status" },
   { key: "ppc", label: "PpC", type: "number", digits: 2, title: "Points per credit: FPA ÷ credits" },
   { key: "fpa", label: "FPA", type: "number", title: "Fantasy points average this season" },
-  { key: "l5_fpa", label: "L5 FPA", type: "number", title: "Average of the last 5 games" },
-  { key: "l3_fpa", label: "L3 FPA", type: "number", title: "Average of the last 3 games" },
+  { key: "l5_fpa", label: "L5 FPA", type: "number", title: "Average of the games played among the team's last 5" },
+  { key: "l3_fpa", label: "L3 FPA", type: "number", title: "Average of the games played among the team's last 3" },
+  { key: "dnp", label: "#DNP", type: "number", title: "Team games in a row (up to the latest) the player didn't play in" },
   { key: "next_opponent", label: "Next opp.", type: "opponent" },
   { key: "gameday", label: "Gameday", type: "text", title: "Game day of the upcoming round (D1 = first day)" },
   { key: "oe", label: "OE", type: "effect", title: "PIR the next opponent concedes vs the EuroLeague average" },
   { key: "l5_oe", label: "L5 OE", type: "effect", title: "Opponent effect over its last 5 games" },
   { key: "l3_oe", label: "L3 OE", type: "effect", title: "Opponent effect over its last 3 games" },
-  { key: "ope", label: "OPE", type: "effect", title: "Opponent positional effect: PIR the next opponent concedes to this position vs the league average for the position" }
+  { key: "ope", label: "OPE", type: "effect", title: "Opponent positional effect: PIR the next opponent concedes to this position vs the league average for the position" },
+  { key: "l5_ope", label: "L5 OPE", type: "effect", title: "Opponent positional effect over its last 5 games" },
+  { key: "l3_ope", label: "L3 OPE", type: "effect", title: "Opponent positional effect over its last 3 games" }
 ]
 const STATUS_ORDER = { available: 0, unsure: 1, unavailable: 2 }
 const STATUS_STYLE = {
@@ -179,18 +182,25 @@ export default class extends Controller {
         <td class="px-3 text-right font-semibold">${fixed(r.fpa)}</td>
         <td class="px-3 text-right">${fixed(r.l5_fpa)}</td>
         <td class="px-3 text-right">${fixed(r.l3_fpa)}</td>
+        <td class="px-3 text-right ${r.dnp ? "font-medium text-rose-600" : ""}">${r.dnp ? r.dnp : dash()}</td>
         <td class="whitespace-nowrap px-3">${opponent(r)}</td>
         <td class="px-3">${r.gameday ? `<span class="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-700">${escape(r.gameday)}</span>` : '<span class="text-slate-300">–</span>'}</td>
         <td class="px-3 text-right ${effectClass(r.oe)}">${effect(r.oe)}</td>
         <td class="px-3 text-right ${effectClass(r.l5_oe)}">${effect(r.l5_oe)}</td>
         <td class="px-3 text-right ${effectClass(r.l3_oe)}">${effect(r.l3_oe)}</td>
         <td class="px-3 text-right ${effectClass(r.ope)}">${effect(r.ope)}</td>
+        <td class="px-3 text-right ${effectClass(r.l5_ope)}">${effect(r.l5_ope)}</td>
+        <td class="px-3 text-right ${effectClass(r.l3_ope)}">${effect(r.l3_ope)}</td>
       </tr>`).join("")
   }
 }
 
 function escape(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch])
+}
+
+function dash() {
+  return '<span class="text-slate-300">–</span>'
 }
 
 function fixed(value, digits = 1) {
