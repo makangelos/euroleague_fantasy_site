@@ -35,7 +35,7 @@ const STATUS_STYLE = {
 const POSITION_STYLE = { G: "bg-sky-100 text-sky-800", F: "bg-violet-100 text-violet-800", C: "bg-amber-100 text-amber-800", HC: "bg-slate-200 text-slate-800" }
 
 export default class extends Controller {
-  static targets = ["head", "body", "meta", "count", "filterForm", "teamFilter", "league", "syncButton", "gamedayFilter"]
+  static targets = ["head", "body", "tooltip", "meta", "count", "filterForm", "teamFilter", "league", "syncButton", "gamedayFilter"]
   static values = { playersUrl: String, syncUrl: String }
 
   connect() {
@@ -82,6 +82,27 @@ export default class extends Controller {
       if (status.running) { setTimeout(poll, 3000) } else { this.load() }
     }
     setTimeout(poll, 3000)
+  }
+
+  // Status badges carry their note in data-note; show it in a floating tooltip right away on hover
+  // or keyboard focus (fixed position, so the table's scroll container can't clip it).
+  showNote(event) {
+    const badge = event.target.closest("[data-note]")
+    if (!badge) return
+    const tip = this.tooltipTarget
+    tip.textContent = badge.dataset.note
+    tip.classList.remove("hidden")
+    const rect = badge.getBoundingClientRect()
+    const left = Math.min(rect.left, window.innerWidth - tip.offsetWidth - 8)
+    const below = rect.bottom + 6 + tip.offsetHeight <= window.innerHeight
+    tip.style.left = `${Math.max(8, left)}px`
+    tip.style.top = `${below ? rect.bottom + 6 : rect.top - tip.offsetHeight - 6}px`
+  }
+
+  hideNote(event) {
+    const badge = event?.target?.closest?.("[data-note]")
+    if (badge && event.relatedTarget && badge.contains(event.relatedTarget)) return
+    this.tooltipTarget.classList.add("hidden")
   }
 
   prevent(event) {
@@ -172,6 +193,7 @@ export default class extends Controller {
   }
 
   render() {
+    this.hideNote() // the badge it points at is about to be replaced
     const rows = this.sortedRows(this.visibleRows())
     this.countTarget.textContent = `${rows.length} of ${this.rows.length} players`
     if (rows.length === 0) {
@@ -184,7 +206,7 @@ export default class extends Controller {
         <td class="px-2.5"><span class="rounded px-1.5 py-0.5 text-xs font-semibold ${POSITION_STYLE[r.position] || ""}">${escape(r.position || "–")}</span></td>
         <td class="px-2.5 text-slate-600" title="${escape(r.team_name || "")}">${escape(r.team || "–")}</td>
         <td class="px-2.5 text-right font-medium">${fixed(r.credits)}</td>
-        <td class="whitespace-nowrap px-2.5"><span class="rounded px-1.5 py-0.5 text-xs font-medium ${STATUS_STYLE[r.status]}" title="${statusTitle(r)}">${escape(r.status)}${r.status_note ? " ⓘ" : ""}</span></td>
+        <td class="whitespace-nowrap px-2.5">${statusBadge(r)}</td>
         <td class="px-2.5 text-right">${fixed(r.ppc, 2)}</td>
         <td class="${GROUP_START} px-2.5 text-right font-semibold">${fixed(r.fpa)}</td>
         <td class="px-2.5 text-right">${fixed(r.l5_fpa)}</td>
@@ -230,6 +252,11 @@ function opponent(r) {
   return `<span class="rounded px-1.5 py-0.5 text-xs font-medium ${style}" title="${escape(r.next_opponent_name || "")}${r.next_home ? " (home)" : " (away)"}">${r.next_home ? "vs" : "@"} ${escape(r.next_opponent)}</span>`
 }
 
-function statusTitle(r) {
-  return escape(r.status_note || "Not in the injury report")
+// The injury report's note (round + reason) appears in a tooltip, only on badges marked ⓘ.
+function statusBadge(r) {
+  const style = `rounded px-1.5 py-0.5 text-xs font-medium ${STATUS_STYLE[r.status]}`
+  if (!r.status_note) return `<span class="${style}">${escape(r.status)}</span>`
+
+  const note = escape(r.status_note)
+  return `<span class="cursor-help ${style}" tabindex="0" data-note="${note}" aria-label="${escape(r.status)}: ${note}">${escape(r.status)} ⓘ</span>`
 }
