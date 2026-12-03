@@ -115,7 +115,7 @@ export default class extends Controller {
     const checked = new Set([...this.gamedayFilterTarget.querySelectorAll("input:checked")].map((i) => i.value))
     this.gamedayFilterTarget.innerHTML = Object.keys(dates).sort().map((day) => {
       const label = new Date(dates[day] + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "numeric" })
-      return `<label class="flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 cursor-pointer has-[:checked]:border-slate-900 has-[:checked]:bg-slate-900 has-[:checked]:text-white" title="${escape(label)}">
+      return `<label class="flex h-8 items-center gap-1 rounded border border-slate-300 bg-white px-2 cursor-pointer has-[:checked]:border-slate-900 has-[:checked]:bg-slate-900 has-[:checked]:text-white" title="${escape(label)}">
         <input type="checkbox" name="gameday" value="${day}" class="sr-only" ${checked.has(day) ? "checked" : ""}>${day} <span class="text-xs opacity-70">${escape(label)}</span></label>`
     }).join("")
   }
@@ -127,6 +127,7 @@ export default class extends Controller {
       position: form.get("position"),
       team: form.get("team"),
       status: form.get("status"),
+      minCredits: parseFloat(form.get("min_credits")),
       maxCredits: parseFloat(form.get("max_credits")),
       played: form.get("played") === "1",
       hideUnavailable: form.get("hide_unavailable") === "1",
@@ -142,6 +143,7 @@ export default class extends Controller {
       (!f.team || r.team === f.team) &&
       (!f.status || r.status === f.status) &&
       (!f.hideUnavailable || r.status !== "unavailable") &&
+      (Number.isNaN(f.minCredits) || (r.credits ?? 0) >= f.minCredits) &&
       (Number.isNaN(f.maxCredits) || (r.credits ?? 0) <= f.maxCredits) &&
       (!f.played || r.games > 0) &&
       (f.gamedays.length === 0 || f.gamedays.includes(r.gameday))

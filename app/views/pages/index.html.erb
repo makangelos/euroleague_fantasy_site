@@ -22,27 +22,30 @@
   </header>
 
   <main class="mx-auto max-w-[1400px] px-4 py-4">
-    <form class="mb-3 flex flex-wrap items-end gap-2 text-sm" data-player-table-target="filterForm" data-action="input->player-table#filter change->player-table#filter submit->player-table#prevent">
-      <input type="search" name="q" placeholder="Search player" class="w-48 rounded border border-slate-300 bg-white px-2 py-1">
-      <select name="position" class="rounded border border-slate-300 bg-white px-2 py-1">
+    <form class="mb-3 flex flex-wrap items-center gap-2 text-sm" data-player-table-target="filterForm" data-action="input->player-table#filter change->player-table#filter submit->player-table#prevent">
+      <input type="search" name="q" placeholder="Search player" class="h-8 w-40 rounded border border-slate-300 bg-white px-2">
+      <select name="position" class="h-8 rounded border border-slate-300 bg-white px-2">
         <option value="">All positions</option>
         <option value="G">Guards</option><option value="F">Forwards</option><option value="C">Centers</option><option value="HC">Coaches</option>
       </select>
-      <select name="team" class="rounded border border-slate-300 bg-white px-2 py-1" data-player-table-target="teamFilter">
+      <select name="team" class="h-8 rounded border border-slate-300 bg-white px-2" data-player-table-target="teamFilter">
         <option value="">All teams</option>
       </select>
-      <select name="status" class="rounded border border-slate-300 bg-white px-2 py-1">
+      <select name="status" class="h-8 rounded border border-slate-300 bg-white px-2">
         <option value="">Any status</option>
         <option value="available">Available</option><option value="unsure">Unsure</option><option value="unavailable">Unavailable</option>
       </select>
-      <input type="number" name="max_credits" step="0.1" min="0" placeholder="Max credits" class="w-28 rounded border border-slate-300 bg-white px-2 py-1">
-      <div class="flex items-center gap-1" role="group" aria-label="Game days">
+      <input type="number" name="min_credits" step="0.1" min="0" placeholder="Min credits" aria-label="Min credits" class="h-8 w-[6.5rem] rounded border border-slate-300 bg-white px-2">
+      <input type="number" name="max_credits" step="0.1" min="0" placeholder="Max credits" aria-label="Max credits" class="h-8 w-[6.5rem] rounded border border-slate-300 bg-white px-2">
+      <div class="flex h-8 items-center gap-1" role="group" aria-label="Game days">
         <span class="text-slate-500">Gameday:</span>
         <span class="flex gap-1" data-player-table-target="gamedayFilter"></span>
       </div>
-      <label class="flex items-center gap-1 text-slate-600"><input type="checkbox" name="hide_unavailable" value="1"> Hide unavailable players</label>
-      <label class="flex items-center gap-1 text-slate-600"><input type="checkbox" name="played" value="1"> Played this season</label>
-      <span class="ml-auto flex items-center gap-3 text-xs text-slate-500">
+      <div class="flex h-8 items-center gap-3">
+        <label class="flex h-8 items-center gap-1.5 text-slate-600"><input type="checkbox" name="hide_unavailable" value="1" class="size-4"> Hide unavailable players</label>
+        <label class="flex h-8 items-center gap-1.5 text-slate-600"><input type="checkbox" name="played" value="1" class="size-4"> Played this season</label>
+      </div>
+      <span class="ml-auto flex h-8 items-center gap-3 text-xs text-slate-500">
         <span class="relative" data-controller="popover">
           <button type="button" class="flex items-center gap-1 rounded-full border border-slate-300 bg-white px-2 py-0.5 font-medium text-slate-700 hover:border-slate-500"
                   aria-haspopup="dialog" aria-expanded="false" data-popover-target="button" data-action="click->popover#toggle mouseenter->popover#hoverOpen mouseleave->popover#hoverClose">
