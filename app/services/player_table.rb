@@ -7,7 +7,10 @@
 #              buckets)
 # L5_FPA/L3    FPA over the games the player played among his team's last 5 / 3 games (with imported
 #              stats); games he sat out are skipped, so 1 game played of the last 3 = that game's score
-# DNP          how many of his team's latest games in a row the player didn't play a minute in
+# DNP          how many of his team's latest games in a row the player didn't play a minute in (empty
+#              for coaches)
+# Coaches      a coach card stands for its team: FPA, L5/L3 use the results of all the team's games,
+#              whoever was on the bench
 # Gameday      D1/D2/D3: which game day of its round the player's next game is on
 # OE           how much PIR the next opponent concedes per game vs the EuroLeague average, in %:
 #              (opponent's PIR allowed per game ÷ league PIR allowed per game − 1) × 100
@@ -17,7 +20,7 @@
 #              Empty for coaches (no court position).
 # L5_OPE/L3    same using only the opponent's last 5 / 3 games (still vs the season league average)
 class PlayerTable
-  CACHE_KEY = "player_table/v6"
+  CACHE_KEY = "player_table/v7"
 
   # Keyed by the last successful sync, so a sync run in another process (the job worker)
   # invalidates the table even with a per-process cache store.
@@ -37,9 +40,8 @@ class PlayerTable
 
   def rows
     players = Player.listed.includes(:team).order(:name).to_a
-    scores = player_scores
     players.map do |player|
-      history = scores[player.id] || []
+      history = scores_of(player)
       recent = recent_form(player)
       game = next_game_for(player.team)
       opponent = game&.opponent_of(player.team)
@@ -58,7 +60,7 @@ class PlayerTable
         fpa: fpa,
         l5_fpa: average(recent.first(5).compact),
         l3_fpa: average(recent.first(3).compact),
-        dnp: player.team ? recent.take_while(&:nil?).size : nil,
+        dnp: player.team && !player.coach? ? recent.take_while(&:nil?).size : nil,
         next_opponent: opponent&.short_name,
         next_opponent_name: opponent&.name,
         next_home: game ? game.home?(player.team) : nil,
@@ -93,15 +95,30 @@ class PlayerTable
 
   Score = Struct.new(:game_id, :team_id, :score)
 
-  # { player_id => [Score, ...] } for players and coaches: every game they took part in this season.
+  # Every game this season the player took part in. A coach card stands for its team: it gets the
+  # result of every game of the coach's current team, whoever was on the bench (a stand-in, or the
+  # previous coach before a change).
+  def scores_of(player)
+    return team_coach_scores[player.team_id] if player.coach?
+
+    player_scores[player.id]
+  end
+
+  # { player_id => [Score, ...] } for court players.
   def player_scores
-    @player_scores ||= begin
-      columns = [ :player_id, :game_id, :team_id, :fantasy_score ]
-      rows = PlayerGameStat.joins(:game).merge(season_games).pluck(*columns) +
-             CoachGameResult.joins(:game).merge(season_games).pluck(*columns)
-      rows.each_with_object(Hash.new { |h, k| h[k] = [] }) do |(id, game_id, team_id, score), result|
-        result[id] << Score.new(game_id, team_id, score.to_f)
-      end
+    @player_scores ||= group_scores(PlayerGameStat.joins(:game).merge(season_games)
+                                                  .pluck(:player_id, :game_id, :team_id, :fantasy_score))
+  end
+
+  # { team_id => [Score, ...] }: the coach result of each of the team's games.
+  def team_coach_scores
+    @team_coach_scores ||= group_scores(CoachGameResult.joins(:game).merge(season_games)
+                                                       .pluck(:team_id, :game_id, :team_id, :fantasy_score))
+  end
+
+  def group_scores(rows)
+    rows.each_with_object(Hash.new { |h, k| h[k] = [] }) do |(key, game_id, team_id, score), result|
+      result[key] << Score.new(game_id, team_id, score.to_f)
     end
   end
 
@@ -120,7 +137,7 @@ class PlayerTable
   def recent_form(player)
     return [] unless player.team_id
 
-    played = player_scores[player.id].select { |s| s.team_id == player.team_id }.to_h { |s| [ s.game_id, s.score ] }
+    played = scores_of(player).select { |s| s.team_id == player.team_id }.to_h { |s| [ s.game_id, s.score ] }
     team_games[player.team_id].map { |game_id| played[game_id] }
   end
 

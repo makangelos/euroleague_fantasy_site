@@ -69,6 +69,19 @@ class PlayerTableTest < ActiveSupport::TestCase
     assert_nil r[:l3_fpa]
   end
 
+  test "a coach card gets every result of its team, whoever was on the bench, and no DNP" do
+    banchi = Player.create!(name: "Coach A", team: @a, position: "HC", credits: 7, fantasy_player_id: 7)
+    stand_in = Player.create!(name: "Stand In", team: @a, position: "HC") # not in the fantasy list
+    Game.where(home_team: @a).order(:starts_at).each_with_index do |game, i|
+      CoachGameResult.create!(player: i == 5 ? stand_in : banchi, game: game, team: @a, margin: 10, fantasy_score: 10)
+    end
+
+    r = row(banchi)
+    assert_equal 6, r[:games], "the stand-in's game (the latest) counts for the listed coach"
+    assert_equal 10.0, r[:l3_fpa]
+    assert_nil r[:dnp]
+  end
+
   test "next opponent and home/away come from the team's next unplayed game" do
     r = row(@scorer)
     assert_equal "BBB", r[:next_opponent]
