@@ -1,26 +1,31 @@
 import { Controller } from "@hotwired/stimulus"
 
 // Single-page player table: loads /api/players once, then sorts and filters in the browser.
+// narrow: true shrinks a column to its content, leaving the spare width to the others. groupStart: true draws a
+// divider on its left (see GROUP_START). Every column has a title, shown when hovering its header.
 const COLUMNS = [
-  { key: "name", label: "Name", type: "text" },
-  { key: "position", label: "Pos", type: "text" },
-  { key: "team", label: "Team", type: "text" },
-  { key: "credits", label: "Credits", type: "number" },
-  { key: "status", label: "Status", type: "status" },
+  { key: "name", label: "Name", type: "text", title: "Player name" },
+  { key: "position", label: "Pos", type: "text", narrow: true, title: "Position: G = guard, F = forward, C = center, HC = head coach" },
+  { key: "team", label: "Team", type: "text", title: "Team (hover a team code for its full name)" },
+  { key: "credits", label: "Credits", type: "number", title: "Current fantasy price" },
+  { key: "status", label: "Status", type: "status", title: "Availability from the BasketNews injury report (hover a badge marked ⓘ for details)" },
   { key: "ppc", label: "PpC", type: "number", digits: 2, title: "Points per credit: FPA ÷ credits" },
-  { key: "fpa", label: "FPA", type: "number", title: "Fantasy points average this season" },
+  { key: "fpa", label: "FPA", type: "number", groupStart: true, title: "Fantasy points average this season" },
   { key: "l5_fpa", label: "L5 FPA", type: "number", title: "Average of the games played among the team's last 5" },
   { key: "l3_fpa", label: "L3 FPA", type: "number", title: "Average of the games played among the team's last 3" },
-  { key: "dnp", label: "#DNP", type: "number", title: "Team games in a row (up to the latest) the player didn't play in" },
-  { key: "next_opponent", label: "Next opp.", type: "opponent" },
-  { key: "gameday", label: "Gameday", type: "text", title: "Game day of the upcoming round (D1 = first day)" },
-  { key: "oe", label: "OE", type: "effect", title: "PIR the next opponent concedes vs the EuroLeague average" },
+  { key: "dnp", label: "#DNP", type: "number", narrow: true, groupStart: true, title: "Team games in a row (up to the latest) the player didn't play in" },
+  { key: "next_opponent", label: "Next opp.", type: "opponent", title: "Next opponent: vs = home game, @ = away game" },
+  { key: "gameday", label: "Gameday", type: "text", narrow: true, title: "Game day of the upcoming round (D1 = first day)" },
+  { key: "oe", label: "OE", type: "effect", groupStart: true, title: "PIR the next opponent concedes vs the EuroLeague average" },
   { key: "l5_oe", label: "L5 OE", type: "effect", title: "Opponent effect over its last 5 games" },
   { key: "l3_oe", label: "L3 OE", type: "effect", title: "Opponent effect over its last 3 games" },
-  { key: "ope", label: "OPE", type: "effect", title: "Opponent positional effect: PIR the next opponent concedes to this position vs the league average for the position" },
+  { key: "ope", label: "OPE", type: "effect", groupStart: true, title: "Opponent positional effect: PIR the next opponent concedes to this position vs the league average for the position" },
   { key: "l5_ope", label: "L5 OPE", type: "effect", title: "Opponent positional effect over its last 5 games" },
   { key: "l3_ope", label: "L3 OPE", type: "effect", title: "Opponent positional effect over its last 3 games" }
 ]
+// Left border that starts a column group (FPA / L5 / L3, OE / L5 OE / L3 OE, OPE / L5 OPE / L3 OPE);
+// also on #DNP, to close the FPA group.
+const GROUP_START = "border-l-2 border-slate-200"
 const STATUS_ORDER = { available: 0, unsure: 1, unavailable: 2 }
 const STATUS_STYLE = {
   available: "bg-emerald-100 text-emerald-800",
@@ -160,7 +165,7 @@ export default class extends Controller {
     this.headTarget.innerHTML = `<tr>${COLUMNS.map((c) => {
       const arrow = this.sort.key === c.key ? (this.sort.dir === 1 ? " ▲" : " ▼") : ""
       const align = ["number", "effect"].includes(c.type) ? "text-right" : "text-left"
-      return `<th class="cursor-pointer select-none whitespace-nowrap px-3 py-2 ${align} hover:text-slate-900" data-key="${c.key}" data-action="click->player-table#sortBy" title="${escape(c.title || "Sort")}">${c.label}${arrow}</th>`
+      return `<th class="cursor-pointer select-none whitespace-nowrap px-2.5 py-2 ${align} ${c.groupStart ? GROUP_START : ""} ${c.narrow ? "w-px" : ""} hover:text-slate-900" data-key="${c.key}" data-action="click->player-table#sortBy" title="${escape(`${c.title}. Click to sort.`)}">${c.label}${arrow}</th>`
     }).join("")}</tr>`
   }
 
@@ -168,29 +173,29 @@ export default class extends Controller {
     const rows = this.sortedRows(this.visibleRows())
     this.countTarget.textContent = `${rows.length} of ${this.rows.length} players`
     if (rows.length === 0) {
-      this.bodyTarget.innerHTML = `<tr><td colspan="${COLUMNS.length}" class="px-3 py-6 text-center text-slate-400">No players match the filters</td></tr>`
+      this.bodyTarget.innerHTML = `<tr><td colspan="${COLUMNS.length}" class="px-2.5 py-6 text-center text-slate-400">No players match the filters</td></tr>`
       return
     }
     this.bodyTarget.innerHTML = rows.map((r) => `
       <tr class="hover:bg-slate-50">
-        <td class="whitespace-nowrap px-3 py-1.5 font-medium">${escape(r.name)}</td>
-        <td class="px-3"><span class="rounded px-1.5 py-0.5 text-xs font-semibold ${POSITION_STYLE[r.position] || ""}">${escape(r.position || "–")}</span></td>
-        <td class="px-3 text-slate-600" title="${escape(r.team_name || "")}">${escape(r.team || "–")}</td>
-        <td class="px-3 text-right font-medium">${fixed(r.credits)}</td>
-        <td class="px-3"><span class="rounded px-1.5 py-0.5 text-xs font-medium ${STATUS_STYLE[r.status]}" title="${statusTitle(r)}">${escape(r.status)}${r.status_note ? " ⓘ" : ""}</span></td>
-        <td class="px-3 text-right">${fixed(r.ppc, 2)}</td>
-        <td class="px-3 text-right font-semibold">${fixed(r.fpa)}</td>
-        <td class="px-3 text-right">${fixed(r.l5_fpa)}</td>
-        <td class="px-3 text-right">${fixed(r.l3_fpa)}</td>
-        <td class="px-3 text-right ${r.dnp ? "font-medium text-rose-600" : ""}">${r.dnp ? r.dnp : dash()}</td>
-        <td class="whitespace-nowrap px-3">${opponent(r)}</td>
-        <td class="px-3">${r.gameday ? `<span class="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-700">${escape(r.gameday)}</span>` : '<span class="text-slate-300">–</span>'}</td>
-        <td class="px-3 text-right ${effectClass(r.oe)}">${effect(r.oe)}</td>
-        <td class="px-3 text-right ${effectClass(r.l5_oe)}">${effect(r.l5_oe)}</td>
-        <td class="px-3 text-right ${effectClass(r.l3_oe)}">${effect(r.l3_oe)}</td>
-        <td class="px-3 text-right ${effectClass(r.ope)}">${effect(r.ope)}</td>
-        <td class="px-3 text-right ${effectClass(r.l5_ope)}">${effect(r.l5_ope)}</td>
-        <td class="px-3 text-right ${effectClass(r.l3_ope)}">${effect(r.l3_ope)}</td>
+        <td class="whitespace-nowrap px-2.5 py-1.5 font-medium">${escape(r.name)}</td>
+        <td class="px-2.5"><span class="rounded px-1.5 py-0.5 text-xs font-semibold ${POSITION_STYLE[r.position] || ""}">${escape(r.position || "–")}</span></td>
+        <td class="px-2.5 text-slate-600" title="${escape(r.team_name || "")}">${escape(r.team || "–")}</td>
+        <td class="px-2.5 text-right font-medium">${fixed(r.credits)}</td>
+        <td class="whitespace-nowrap px-2.5"><span class="rounded px-1.5 py-0.5 text-xs font-medium ${STATUS_STYLE[r.status]}" title="${statusTitle(r)}">${escape(r.status)}${r.status_note ? " ⓘ" : ""}</span></td>
+        <td class="px-2.5 text-right">${fixed(r.ppc, 2)}</td>
+        <td class="${GROUP_START} px-2.5 text-right font-semibold">${fixed(r.fpa)}</td>
+        <td class="px-2.5 text-right">${fixed(r.l5_fpa)}</td>
+        <td class="px-2.5 text-right">${fixed(r.l3_fpa)}</td>
+        <td class="${GROUP_START} px-2.5 text-right ${r.dnp ? "font-medium text-rose-600" : ""}">${r.dnp ? r.dnp : dash()}</td>
+        <td class="whitespace-nowrap px-2.5">${opponent(r)}</td>
+        <td class="px-2.5">${r.gameday ? `<span class="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-700">${escape(r.gameday)}</span>` : '<span class="text-slate-300">–</span>'}</td>
+        <td class="${GROUP_START} px-2.5 text-right ${effectClass(r.oe)}">${effect(r.oe)}</td>
+        <td class="px-2.5 text-right ${effectClass(r.l5_oe)}">${effect(r.l5_oe)}</td>
+        <td class="px-2.5 text-right ${effectClass(r.l3_oe)}">${effect(r.l3_oe)}</td>
+        <td class="${GROUP_START} px-2.5 text-right ${effectClass(r.ope)}">${effect(r.ope)}</td>
+        <td class="px-2.5 text-right ${effectClass(r.l5_ope)}">${effect(r.l5_ope)}</td>
+        <td class="px-2.5 text-right ${effectClass(r.l3_ope)}">${effect(r.l3_ope)}</td>
       </tr>`).join("")
   }
 }
