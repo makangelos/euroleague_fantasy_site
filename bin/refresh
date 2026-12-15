@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Refreshes the published site now, whatever the timetable says: starts the GitHub workflow and follows it.
+# Needs the GitHub CLI (gh), signed in to an account that can push to the repository.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+gh workflow run sync.yml --ref master -f force=true
+echo "Started. Waiting for the run to appear…"
+sleep 5
+# "Refresh now" runs are the forced ones (the Cloudflare cron starts "Timetable check" runs).
+run_id=$(gh run list --workflow sync.yml --event workflow_dispatch --limit 10 --json databaseId,displayTitle \
+  --jq '[.[] | select(.displayTitle == "Refresh now")][0].databaseId')
+gh run watch "$run_id" --exit-status

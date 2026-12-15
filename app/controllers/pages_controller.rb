@@ -1,4 +1,4 @@
-# Serves the single-page app shell; data comes from /api/players.
+# Serves the single-page app shell; data comes from players.json. bin/rails site:build renders the same page
+# into the published static site.
 class PagesController < ApplicationController
-  allow_unauthenticated_access
 end

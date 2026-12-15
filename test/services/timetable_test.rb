@@ -55,6 +55,24 @@ class TimetableTest < ActiveSupport::TestCase
     assert_equal "20:00", due_times("2026-12-02").last
   end
 
+  test "a late run catches up on the refresh it missed, once" do
+    timetable = Sync::Timetable.new
+    athens = Time.find_zone(ZONE)
+    assert timetable.due_since?(athens.parse("2026-11-24 09:00"), athens.parse("2026-11-24 10:47"))
+    refute timetable.due_since?(athens.parse("2026-11-24 10:47"), athens.parse("2026-11-24 13:30"))
+    assert timetable.due_since?(nil, athens.parse("2026-11-24 13:30")), "never synced: the 10:00 refresh is still owed"
+  end
+
+  test "no catching up into a round's no-refresh window" do
+    timetable = Sync::Timetable.new
+    athens = Time.find_zone(ZONE)
+    assert timetable.due_since?(athens.parse("2026-11-26 17:00"), athens.parse("2026-11-26 18:55")), "before tip-off: catches up"
+    refute timetable.due_since?(athens.parse("2026-11-26 18:00"), athens.parse("2026-11-26 19:10")), "after tip-off: 18:30 is skipped"
+    refute timetable.due_since?(athens.parse("2026-11-26 18:40"), athens.parse("2026-11-27 23:30"))
+    refute timetable.due_since?(athens.parse("2026-11-26 18:00"), athens.parse("2026-11-27 09:43")),
+           "the missed 18:30 refresh isn't made up the next morning, while the round is still being played"
+  end
+
   private
 
   def game_at(local, round)

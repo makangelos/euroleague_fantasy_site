@@ -20,9 +20,9 @@
 #              Empty for coaches (no court position).
 # L5_OPE/L3    same using only the opponent's last 5 / 3 games (still vs the season league average)
 class PlayerTable
-  CACHE_KEY = "player_table/v7"
+  CACHE_KEY = "player_table/v8"
 
-  # Keyed by the last successful sync, so a sync run in another process (the job worker)
+  # Keyed by the last successful sync, so a sync run in another process (bin/rails sync:all)
   # invalidates the table even with a per-process cache store.
   def self.cached
     key = [ CACHE_KEY, SyncRun.last_success&.finished_at&.to_f ]
@@ -34,7 +34,7 @@ class PlayerTable
   end
 
   def as_json(*)
-    { generated_at: Time.current, league_pir_allowed: league_average&.round(1),
+    { generated_at: Time.current, updated_at: SyncRun.last_success&.finished_at, league_pir_allowed: league_average&.round(1),
       injuries_published_at: injury_update&.published_at, rows: rows }
   end
 

@@ -1,0 +1,88 @@
+# Refreshes the data and publishes the static site to Cloudflare Pages.
+#
+# Every 30 minutes a Cloudflare cron (cron/) starts it with force: false, and it only syncs when
+# Sync::Timetable says a refresh is due (in Athens time, summer or winter). GitHub's own schedule does the
+# same as a backup; on its own it is too unreliable, often running hours late or not at all. Manual runs
+# (bin/refresh, or "Run workflow" on GitHub) always sync.
+name: Sync and publish
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.force && 'Refresh now' || 'Timetable check' }}
+
+on:
+  schedule:
+    - cron: "7,37 * * * *" # UTC; off the busy :00 and :30, which GitHub delays or drops the most
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Refresh now, whatever the timetable says
+        type: boolean
+        default: true
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04 # ubuntu-latest has no prebuilt Ruby for the version in .ruby-version
+    timeout-minutes: 30
+    env:
+      RAILS_ENV: production
+      BUNDLE_WITHOUT: development:test
+      SECRET_KEY_BASE_DUMMY: "1" # nothing is signed or encrypted: there is no server
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      FANTASY_API_TOKEN: ${{ secrets.FANTASY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Prepare the database
+        run: bin/rails db:prepare
+
+      - name: Is a refresh due?
+        id: due
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$FORCE" = true ]; then
+            echo "Manual run: refreshing now."
+            echo "due=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          status=0
+          bin/rails sync:due || status=$?
+          case $status in
+            0) echo "due=true" >> "$GITHUB_OUTPUT" ;;
+            3) ;;
+            *) exit $status ;;
+          esac
+
+      # A failed step doesn't stop the others or the publishing; the last step marks the run as failed.
+      - name: Sync
+        id: sync
+        if: steps.due.outputs.due == 'true'
+        continue-on-error: true
+        run: bin/rails sync:all
+
+      - name: Build the static site
+        if: steps.due.outputs.due == 'true'
+        run: bin/rails assets:precompile site:build
+
+      - name: Publish to Cloudflare Pages
+        if: steps.due.outputs.due == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=euroleague-fantasy --branch=master
+
+      - name: Report failed sync steps
+        if: steps.sync.outcome == 'failure'
+        run: |
+          echo "::error::Some sync steps failed; the site was published with the data that did update. See the Sync step."
+          exit 1

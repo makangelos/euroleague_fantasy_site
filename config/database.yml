@@ -10,14 +10,8 @@ default: &default
   password: <%= ENV.fetch("DATABASE_PASSWORD", "euroleague_fantasy") %>
 
 development:
-  primary:
-    <<: *default
-    database: euroleague_fantasy_site_development
-  # Solid Queue runs in development too, so syncs can be scheduled via config/recurring.yml.
-  queue:
-    <<: *default
-    database: euroleague_fantasy_site_development_queue
-    migrations_paths: db/queue_migrate
+  <<: *default
+  database: euroleague_fantasy_site_development
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
@@ -26,21 +20,6 @@ test:
   <<: *default
   database: euroleague_fantasy_site_test
 
+# The hosted database the GitHub workflow syncs into (DATABASE_URL, a repository secret).
 production:
-  primary: &primary_production
-    <<: *default
-    database: euroleague_fantasy_site_production
-    username: euroleague_fantasy
-    password: <%= ENV["EUROLEAGUE_FANTASY_SITE_DATABASE_PASSWORD"] %>
-  cache:
-    <<: *primary_production
-    database: euroleague_fantasy_site_production_cache
-    migrations_paths: db/cache_migrate
-  queue:
-    <<: *primary_production
-    database: euroleague_fantasy_site_production_queue
-    migrations_paths: db/queue_migrate
-  cable:
-    <<: *primary_production
-    database: euroleague_fantasy_site_production_cable
-    migrations_paths: db/cable_migrate
+  url: <%= ENV["DATABASE_URL"] %>

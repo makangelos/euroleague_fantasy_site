@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Single-page player table: loads /api/players once, then sorts and filters in the browser.
+// Single-page player table: loads players.json once, then sorts and filters in the browser.
 // narrow: true shrinks a column to its content, leaving the spare width to the others. groupStart: true draws a
 // divider on its left (see GROUP_START). Every column has a title, shown when hovering its header.
 const COLUMNS = [
@@ -35,15 +35,14 @@ const STATUS_STYLE = {
 const POSITION_STYLE = { G: "bg-sky-100 text-sky-800", F: "bg-violet-100 text-violet-800", C: "bg-amber-100 text-amber-800", HC: "bg-slate-200 text-slate-800" }
 
 export default class extends Controller {
-  static targets = ["head", "body", "tooltip", "meta", "count", "filterForm", "teamFilter", "league", "syncButton", "gamedayFilter"]
-  static values = { playersUrl: String, syncUrl: String }
+  static targets = ["head", "body", "tooltip", "meta", "count", "filterForm", "teamFilter", "league", "gamedayFilter"]
+  static values = { playersUrl: String }
 
   connect() {
     this.rows = []
     this.sort = { key: "fpa", dir: -1 }
     this.renderHead()
     this.load()
-    this.loadSyncStatus()
   }
 
   async load() {
@@ -51,37 +50,17 @@ export default class extends Controller {
     const data = await response.json()
     this.rows = data.rows
     this.leagueTarget.textContent = data.league_pir_allowed ?? "–"
-    this.injuriesPublishedAt = data.injuries_published_at
+    this.showUpdated(data)
     this.fillTeams()
     this.fillGamedays()
     this.render()
-    this.loadSyncStatus()
   }
 
-  async loadSyncStatus() {
-    const response = await fetch(this.syncUrlValue, { headers: { Accept: "application/json" } })
-    const status = await response.json()
-    const last = status.last_success_at ? new Date(status.last_success_at).toLocaleString() : "never"
-    const injuries = this.injuriesPublishedAt ? ` · Injury report: ${new Date(this.injuriesPublishedAt).toLocaleString()}` : ""
-    this.metaTarget.textContent = status.running ? "Updating data…" : `Data updated: ${last}${injuries}`
-    if (this.hasSyncButtonTarget) this.syncButtonTarget.disabled = status.running
-    return status
-  }
-
-  async sync() {
-    const token = document.querySelector("meta[name='csrf-token']")?.content
-    const response = await fetch(this.syncUrlValue, { method: "POST", headers: { "X-CSRF-Token": token } })
-    if (!response.ok) {
-      this.metaTarget.textContent = response.status === 401 ? "Sign in to refresh the data" : "Could not start the refresh"
-      return
-    }
-    this.metaTarget.textContent = "Updating data…"
-    this.syncButtonTarget.disabled = true
-    const poll = async () => {
-      const status = await this.loadSyncStatus()
-      if (status.running) { setTimeout(poll, 3000) } else { this.load() }
-    }
-    setTimeout(poll, 3000)
+  showUpdated(data) {
+    const time = (iso) => new Date(iso).toLocaleString()
+    const updated = data.updated_at ? time(data.updated_at) : "never"
+    const injuries = data.injuries_published_at ? ` · Injury report: ${time(data.injuries_published_at)}` : ""
+    this.metaTarget.textContent = `Data updated: ${updated}${injuries}`
   }
 
   // Status badges carry their note in data-note; show it in a floating tooltip right away on hover

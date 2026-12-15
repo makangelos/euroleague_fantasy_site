@@ -25,3 +25,9 @@
 
 /app/assets/builds/*
 !/app/assets/builds/.keep
+
+# The static site built by bin/rails site:build
+/dist
+
+# Wrangler (Cloudflare CLI) local state
+.wrangler/

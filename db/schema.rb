@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_20_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -91,15 +91,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_20_090000) do
     t.index ["team_id"], name: "index_players_on_team_id"
   end
 
-  create_table "sessions", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.string "ip_address"
-    t.string "user_agent"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["user_id"], name: "index_sessions_on_user_id"
-  end
-
   create_table "source_updates", force: :cascade do |t|
     t.string "source", null: false
     t.datetime "published_at"
@@ -128,15 +119,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_20_090000) do
     t.index ["code"], name: "index_teams_on_code", unique: true
   end
 
-  create_table "users", force: :cascade do |t|
-    t.string "username", null: false
-    t.string "password_digest", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.boolean "admin", default: false, null: false
-    t.index ["username"], name: "index_users_on_username", unique: true
-  end
-
   add_foreign_key "coach_game_results", "games"
   add_foreign_key "coach_game_results", "players"
   add_foreign_key "coach_game_results", "teams"
@@ -147,5 +129,4 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_20_090000) do
   add_foreign_key "player_game_stats", "teams"
   add_foreign_key "player_game_stats", "teams", column: "opponent_team_id"
   add_foreign_key "players", "teams"
-  add_foreign_key "sessions", "users"
 end
